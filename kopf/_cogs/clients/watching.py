@@ -87,7 +87,7 @@ async def infinite_watch(
                     async for raw_event in stream:
                         yield raw_event
                 except errors.APIClientError as ex:
-                    if ex.code != HTTP_TOO_MANY_REQUESTS_CODE:
+                    if HTTP_TOO_MANY_REQUESTS_CODE not in (ex.code, ex.status):
                         raise
 
                     retry_after = ex.details.get("retryAfterSeconds") if ex.details else None
